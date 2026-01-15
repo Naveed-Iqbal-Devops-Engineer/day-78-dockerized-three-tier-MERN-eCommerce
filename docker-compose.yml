@@ -1,0 +1,27 @@
+version: '3.8'
+services:
+  backend:
+    build: 
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "5000:5000"
+    env_file: .env
+    volumes:
+      - ./uploads:/app/uploads
+    restart: always
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "3000:3000"
+    # Ye line zaroori hai taky ye React chalaye, root ka backend script nahi
+    command: npm start --prefix frontend 
+    stdin_open: true
+    tty: true
+    environment:
+      - WDS_SOCKET_PORT=0 # WSL ke liye zaroori taky connection na tute
+    depends_on:
+      - backend
